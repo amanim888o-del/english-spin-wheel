@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ms. Amani's Rainbow Quest</title>
+<style>
+:root{--navy:#25345b;--pink:#ff82b2;--yellow:#ffe16b;--mint:#68e0bd;--purple:#a88bff;--blue:#69c9ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--navy);background:linear-gradient(145deg,#7be7e5 0%,#9ad6ff 34%,#d7b4ff 68%,#ffb8d3 100%);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(2px);opacity:.65}
+body:before{width:330px;height:330px;background:#fff27a;top:-120px;left:-100px}
+body:after{width:390px;height:390px;background:#7ff0c5;right:-150px;bottom:-170px}
+header{text-align:center;padding:20px 12px 10px}
+h1{margin:0;color:#603b9b;font-size:clamp(28px,5vw,46px);text-shadow:2px 3px 0 #fff}
+.subtitle{font-weight:bold;color:#31527d;margin-top:6px}
+.wrap{max-width:1000px;margin:auto;padding:12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;background:#ffffffd9;border:2px solid #fff;border-radius:22px;padding:11px 15px;box-shadow:0 7px 0 #5b69a522}
+.pill{background:#fff0a8;border-radius:30px;padding:8px 13px;font-weight:bold}
+.screen{display:none;background:linear-gradient(145deg,#fff9e8ee,#f4eaffee);border:3px solid #fff;border-radius:28px;padding:clamp(16px,4vw,30px);margin:15px 0;box-shadow:0 12px 28px #384a7a30;text-align:center}
+.screen.active{display:block}
+h2{color:#7048a8;margin:5px 0 12px;font-size:clamp(24px,4vw,34px)}
+.btn{border:0;border-radius:16px;padding:12px 20px;font-size:17px;font-weight:bold;background:#7048a8;color:white;cursor:pointer;margin:7px;box-shadow:0 4px 0 #4c3277}
+.btn.light{background:#e3f6ff;color:#31527d;box-shadow:0 4px 0 #a8d6ed}
+.btn:disabled{opacity:.5}
+input{padding:12px;border:2px solid #cbb9f0;border-radius:14px;font-size:17px;text-align:center;max-width:300px;width:100%}
+.levels{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px}
+.level{border:2px solid #d9c9f4;background:#fff;border-radius:25px;padding:9px 17px;font-weight:bold;cursor:pointer}
+.level.selected{background:#ffe68b;border-color:#e5b83c}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px}
+.menu-card{border:3px solid #fff;border-radius:22px;padding:19px 12px;font-size:19px;font-weight:bold;color:#30416b;cursor:pointer;min-height:132px;box-shadow:0 6px 0 #45557c24;transition:.15s}
+.menu-card span{display:block;font-size:39px;margin-bottom:7px}
+.menu-card:active,.door:active,.choice:active,.letter:active{transform:translateY(3px);box-shadow:none}
+.c1{background:#ffbfd5}.c2{background:#aee8ff}.c3{background:#fff09a}.c4{background:#aef2d8}.c5{background:#d6c5ff}.c6{background:#ffc99e}.c7{background:#bce7a5}
+.adventure-scene{border-radius:24px;padding:13px 12px 22px;background:linear-gradient(#73d8ef 0%,#b8f3ec 52%,#83d99d 53%,#49bd8b 100%);border:3px solid #fff;overflow:hidden;position:relative}
+.adventure-scene:before{content:"☁️　　　🌞　　　　　☁️　　　🦋";display:block;font-size:25px;padding:5px}
+.world-title{font-weight:bold;color:#31527d;margin:5px 0 12px}
+.rainbow{font-size:25px;letter-spacing:5px}
+.door-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px;position:relative;z-index:2;margin-top:15px}
+.door{border:3px solid #fff;border-radius:22px 22px 10px 10px;min-height:126px;padding:9px 5px;font-size:15px;font-weight:bold;color:#fff;cursor:pointer;background:linear-gradient(145deg,#ff86b4,#d65c9d);box-shadow:0 6px 0 #9d3970}
+.door:nth-child(2){background:linear-gradient(145deg,#68cfff,#397ec9);box-shadow:0 6px 0 #285b9c}
+.door:nth-child(3){background:linear-gradient(145deg,#ffcf55,#ed8b3b);box-shadow:0 6px 0 #b96b27}
+.door:nth-child(4){background:linear-gradient(145deg,#7ce2b6,#31a982);box-shadow:0 6px 0 #267c61}
+.door:nth-child(5){background:linear-gradient(145deg,#b9a0ff,#7656c5);box-shadow:0 6px 0 #533d94}
+.door:nth-child(6){background:linear-gradient(145deg,#ffad72,#e66c51);box-shadow:0 6px 0 #a74a39}
+.door:nth-child(7){background:linear-gradient(145deg,#9cda76,#4eaa61);box-shadow:0 6px 0 #347b44}
+.door.locked{filter:grayscale(.8);opacity:.62;cursor:not-allowed;background:#8792a8;box-shadow:0 6px 0 #606b80}
+.door.done{outline:4px solid #fff17d;filter:saturate(1.15)}
+.door-icon{display:block;font-size:38px;margin-bottom:5px}
+.hero{font-size:42px;margin:7px auto;animation:bounce 1.4s infinite}
+@keyframes bounce{50%{transform:translateY(-7px)}}
+.progress{height:13px;background:#e5def3;border-radius:20px;overflow:hidden;margin:14px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff83b2,#ffda58,#68dcb6);transition:.3s}
+.prompt{font-size:clamp(22px,4vw,32px);font-weight:bold;margin:14px 0;color:#4d4384}
+.visual{font-size:clamp(42px,9vw,76px);line-height:1.35;min-height:72px;margin:8px}
+.choices,.letters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:17px auto}
+.choice{border:3px solid #fff;border-radius:18px;background:#fff;padding:12px 17px;min-width:82px;min-height:65px;font-size:23px;font-weight:bold;color:#35456e;cursor:pointer;box-shadow:0 5px 0 #8e8ca733}
+.choice.correct{background:#d8ffe9;border-color:#49bd8b}.choice.wrong{background:#ffe1e5;border-color:#e77a8d}
+.letter{border:0;border-radius:15px;background:#bceaff;padding:13px 17px;font-size:27px;font-weight:bold;cursor:pointer;box-shadow:0 5px 0 #70b5d4;color:#2c4770}
+.letter.used{opacity:.3;pointer-events:none}
+.slots{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;min-height:58px;margin:15px}
+.slot{width:46px;height:53px;border:3px dashed #aa91d6;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:27px;font-weight:bold}
+.counter{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:34px;background:#ffffffa8;border-radius:20px;padding:12px}
+.feedback{font-size:21px;font-weight:bold;min-height:32px;margin:10px}.good{color:#16885e}.bad{color:#c64d69}
+.small{font-size:14px;color:#5e6c91}
+footer{text-align:center;padding:17px;color:#fff;font-weight:bold;text-shadow:1px 2px 3px #5d5592}
+@media(max-width:520px){.topbar{justify-content:center}.choice{min-width:72px}.door-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>Ms. Amani's Rainbow Quest</h1><div class="subtitle">Explore • Count • Discover • Build Words!</div></header>
+<div class="wrap">
+<div class="topbar"><div class="pill" id="playerLabel">🌟 Super Learner</div><div class="pill">Score: <span id="score">0</span></div><div class="pill">Stars: <span id="stars">0</span> ★</div></div>
+<section class="screen active" id="home">
+<h2>Welcome to Rainbow Quest!</h2><p>Get ready for a colorful learning adventure!</p>
+<input id="student" maxlength="18" placeholder="What's your name?">
+<div class="levels"><button class="level selected" data-level="easy">Easy</button><button class="level" data-level="medium">Medium</button><button class="level" data-level="challenge">Challenge</button></div>
+<button class="btn" onclick="startAdventure()">🌈 Start the Adventure!</button>
+<div class="menu-grid">
+<button class="menu-card c1" onclick="start('count')"><span>🍓</span>Let's Count!</button>
+<button class="menu-card c2" onclick="start('abc')"><span>🔤</span>Letter Land</button>
+<button class="menu-card c3" onclick="start('colors')"><span>🎨</span>Color Carnival</button>
+<button class="menu-card c4" onclick="start('shapes')"><span>🔶</span>Shape Safari</button>
+<button class="menu-card c5" onclick="start('words')"><span>🦁</span>Word Jungle</button>
+<button class="menu-card c6" onclick="start('build')"><span>🧩</span>Word Builder</button>
+<button class="menu-card c7" onclick="start('patterns')"><span>🌟</span>Pattern Park</button>
+</div>
+</section>
+<section class="screen" id="adventure">
+<h2>🌴 The Rainbow Island</h2><div class="world-title" id="adventureHello">Seven magical places are waiting for you!</div>
+<div class="adventure-scene"><div class="rainbow">🌈 🌺 🦋 🌴 🐠 🌼</div><div class="hero" id="hero">🧒🏻 🚶</div><div class="door-grid" id="doorGrid"></div><div class="rainbow">🌷 🍄 🌻 🍀 🐞</div></div>
+<p class="small">Finish each challenge to unlock the next magical place. Collect all 7 stars!</p>
+<button class="btn light" onclick="goHome()">Home</button>
+</section>
+<section class="screen" id="game">
+<div class="small" id="gameName"></div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="prompt" id="prompt"></div><div class="visual" id="visual"></div><div id="interaction"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<button class="btn" id="next" onclick="nextQuestion()" disabled>Next ➜</button><button class="btn light" onclick="goAdventure()">Map</button>
+</section>
+<section class="screen" id="finish">
+<div class="visual" id="finishIcon">🏆</div><h2 id="finishHeading">Wonderful work!</h2><p class="prompt" id="finishText"></p><p id="finishStars" style="font-size:24px"></p>
+<button class="btn" id="continueAdventure" onclick="continueJourney()" style="display:none">Open the next place ➜</button>
+<button class="btn" onclick="goHome()">Home</button><button class="btn light" onclick="replay()">Play again</button>
+</section>
+</div><footer>Keep shining, little stars! — Ms. Amani</footer>
+<script>
+const $=id=>document.getElementById(id);
+let level='easy',mode='',questions=[],index=0,score=0,stars=0,answered=false,chosen=[],adventureMode=false,unlockedDoor=0,completedDoors=[];
+const places=[
+{id:'count',name:'Berry Counting Beach',icon:'🍓'},
+{id:'abc',name:'Letter Lighthouse',icon:'🔤'},
+{id:'colors',name:'Color Carnival',icon:'🎡'},
+{id:'shapes',name:'Shape Safari',icon:'🦋'},
+{id:'words',name:'Animal Jungle',icon:'🦁'},
+{id:'build',name:'Word Builder Treehouse',icon:'🧩'},
+{id:'patterns',name:'Pattern Park',icon:'🌈'}
+];
+const vocab=[
+['sun','☀️'],['帽','🎩'],['map','🗺️'],['hen','🐔'],['pig','🐷'],['bus','🚌'],['fox','🦊'],['cap','🧢'],['bed','🛏️'],['cup','🥤'],['web','🕸️'],['van','🚐'],['leg','🦵'],['box','📦'],['jam','🍓'],['key','🔑'],['moon','🌙'],['frog','🐸'],['ship','🚢'],['cake','🍰'],['lamp','💡'],['nest','🪺'],['hand','✋'],['star','⭐'],['milk','🥛'],['tree','🌳'],['grape','🍇'],['train','🚆'],['brush','🪥'],['clock','🕒']
+].filter(x=>x[0]!=='帽');
+const colors=[['red','#f05b67'],['blue','#438be8'],['yellow','#f5ce36'],['green','#43b879'],['pink','#ef8db5'],['purple','#9b78cf'],['orange','#f39b45'],['brown','#9b6748'],['black','#333'],['white','#fff']];
+const shapes=[['oval','🥚'],['heart','❤️'],['pentagon','⬟'],['hexagon','⬡'],['crescent','🌙'],['rectangle','▰'],['triangle','▲'],['circle','●'],['square','■'],['star','★']];
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function setLevel(v){level=v;document.querySelectorAll('.level').forEach(b=>b.classList.toggle('selected',b.dataset.level===v))}
+document.querySelectorAll('.level').forEach(b=>b.onclick=()=>setLevel(b.dataset.level));
+function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}}
+function sound(ok){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?680:220;g.gain.value=.07;o.start();o.stop(c.currentTime+.15)}catch(e){}}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function goHome(){show('home')}
+function goAdventure(){updateAdventure();show('adventure')}
+function startAdventure(){adventureMode=true;unlockedDoor=0;completedDoors=[];updateAdventure();let n=$('student').value.trim();$('adventureHello').textContent=n?`Welcome, ${n}! Your island adventure begins!`:'Your island adventure begins, Super Learner!';show('adventure')}
+function updateAdventure(){
+ $('doorGrid').innerHTML='';
+ places.forEach((p,i)=>{let b=document.createElement('button');b.className='door '+(completedDoors.includes(i)?'done':i>unlockedDoor?'locked':'');b.innerHTML=`<span class="door-icon">${completedDoors.includes(i)?'⭐':i>unlockedDoor?'🔒':p.icon}</span>${p.name}<br><small>${completedDoors.includes(i)?'Finished':i>unlockedDoor?'Locked':'Enter!'}</small>`;b.disabled=i>unlockedDoor;b.onclick=()=>start(p.id);$('doorGrid').appendChild(b)});
+ $('hero').textContent=completedDoors.length===7?'🧑🏻‍🎓🏆':'🧒🏻🚶';
+}
+function countQuestions(){
+ let out=[];
+ const ranges=[[1,10],[1,10]];
+ for(let i=0;i<8;i++){
+  let max=ranges[i%2][1],n=1+Math.floor(Math.random()*max),emoji=['🍎','⭐','🐠','🌼','🍪','🚗','🦋','🍓'][i];
+  let visual=Array(n).fill(emoji).join(' ');
+  let choices=shuffle([...new Set([n,Math.max(1,n-1),n+1,Math.max(1,n-2),n+2])]).slice(0,3);
+  if(!choices.includes(n))choices[0]=n;
+  out.push({prompt:'Count carefully. How many do you see?',visual,answer:String(n),opts:shuffle(choices.map(String))});
+ }
+ return out;
+}
+function makeQuestions(m){
+ let n=10;
+ if(m==='count')return countQuestions();
+ if(m==='abc'){
+  let letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  return shuffle(letters).slice(0,n).map(a=>({prompt:'Which letter do you see?',visual:'🔠',answer:a,opts:shuffle([a,...shuffle(letters.filter(x=>x!==a)).slice(0,3)])}));
+ }
+ if(m==='colors')return shuffle(colors).slice(0,n).map(([a,c])=>({prompt:'Choose the correct color.',visual:`<span style="display:inline-block;width:85px;height:85px;border-radius:25px;background:${c};border:4px solid white;box-shadow:0 4px 10px #5555"></span>`,answer:a,opts:shuffle([a,...shuffle(colors.map(x=>x[0]).filter(x=>x!==a)).slice(0,3)])}));
+ if(m==='shapes')return shuffle(shapes).slice(0,n).map(([a,e])=>({prompt:'What is the name of this shape?',visual:`<span style="color:#8056b5">${e}</span>`,answer:a,opts:shuffle([a,...shuffle(shapes.map(x=>x[0]).filter(x=>x!==a)).slice(0,3)])}));
+ if(m==='words'){
+  let pool=vocab;
+  return shuffle(pool).slice(0,n).map(([a,e])=>({prompt:'Look at the picture. Choose the word.',visual:e,answer:a,opts:shuffle([a,...shuffle(pool.map(x=>x[0]).filter(x=>x!==a)).slice(0,3)])}));
+ }
+ if(m==='build'){
+  let pool=vocab;
+  return shuffle(pool).slice(0,n).map(([a,e])=>({prompt:'Put the mixed-up letters in the right order to make a word!',visual:e,answer:a,letters:shuffle(a.split(''))}));
+ }
+ if(m==='patterns'){
+  const patterns=[['🔴 🔵 🔴 🔵 ❓','🔴','🔵','🟡'],['⭐ 🌙 ⭐ 🌙 ❓','⭐','🌙','☀️'],['🍎 🍎 🍌 🍎 🍎 ❓','🍌','🍎','🍇'],['🟩 🟨 🟩 🟨 ❓','🟩','🟨','🟥'],['🐱 🐶 🐱 🐶 ❓','🐱','🐶','🐰'],['▲ ■ ▲ ■ ❓','▲','■','●']];
+  return shuffle(patterns).slice(0,n).map(p=>({prompt:'What comes next in the pattern?',visual:p[0],answer:p[1],opts:shuffle([p[1],p[2],p[3]])}));
+ }
+ return [];
+}
+function start(m){mode=m;index=0;let name=$('student').value.trim();$('playerLabel').textContent=name?`Hello, ${name}! 🌟`:'🌟 Super Learner';questions=makeQuestions(m);show('game');render()}
+function render(){
+ answered=false;chosen=[];let q=questions[index];
+ $('gameName').textContent=({count:'Berry Counting Beach',abc:'Letter Lighthouse',colors:'Color Carnival',shapes:'Shape Safari',words:'Animal Jungle',build:'Word Builder Treehouse',patterns:'Pattern Park'})[mode];
+ $('bar').style.width=(index/questions.length*100)+'%';$('prompt').textContent=q.prompt;$('visual').innerHTML=q.visual;$('interaction').innerHTML='';$('feedback').textContent='';$('feedback').className='feedback';$('next').disabled=true;
+ if(q.opts){let box=document.createElement('div');box.className='choices';q.opts.forEach(v=>{let b=document.createElement('button');b.className='choice';b.textContent=v;b.onclick=()=>check(v,b);box.appendChild(b)});$('interaction').appendChild(box)}
+ else{
+  let slots=document.createElement('div');slots.className='slots';slots.id='slots';for(let i=0;i<q.answer.length;i++){let s=document.createElement('div');s.className='slot';slots.appendChild(s)}$('interaction').appendChild(slots);
+  let letters=document.createElement('div');letters.className='letters';q.letters.forEach(v=>{let b=document.createElement('button');b.className='letter';b.textContent=v.toUpperCase();b.onclick=()=>pick(v,b);letters.appendChild(b)});$('interaction').appendChild(letters);
+  let clear=document.createElement('button');clear.className='btn light';clear.textContent='Clear letters';clear.onclick=()=>{if(answered)return;chosen=[];Array.from($('slots').children).forEach(x=>x.textContent='');document.querySelectorAll('.letter').forEach(x=>x.classList.remove('used'))};$('interaction').appendChild(clear);
+ }
+}
+function check(v,b){if(answered)return;answered=true;let q=questions[index];document.querySelectorAll('.choice').forEach(x=>{x.disabled=true;if(x.textContent===q.answer)x.classList.add('correct')});if(v===q.answer)correct();else{b.classList.add('wrong');wrong(`The correct answer is ${q.answer}.`)}}
+function pick(v,b){if(answered||chosen.length>=questions[index].answer.length)return;b.classList.add('used');chosen.push({v,b});$('slots').children[chosen.length-1].textContent=v.toUpperCase();if(chosen.length===questions[index].answer.length){answered=true;let word=chosen.map(x=>x.v).join('');if(word===questions[index].answer)correct();else wrong('Not quite! Look at the picture and try the next word.');}}
+function correct(){score+=10;stars++;$('score').textContent=score;$('stars').textContent=stars;$('feedback').textContent='Brilliant! You did it! ⭐';$('feedback').className='feedback good';sound(true);$('next').disabled=false}
+function wrong(msg){$('feedback').textContent=msg;$('feedback').className='feedback bad';sound(false);$('next').disabled=false}
+function nextQuestion(){if(index<questions.length-1){index++;render()}else finish()}
+function finish(){
+ $('bar').style.width='100%';$('finishIcon').textContent='🏅';$('finishHeading').textContent='Challenge complete!';
+ $('finishText').textContent=`You scored ${score} points!`; $('finishStars').textContent=`You earned ${stars} stars! ★`;
+ $('continueAdventure').style.display=adventureMode?'inline-block':'none';if(adventureMode){$('finishHeading').textContent='You opened a new place!';$('finishIcon').textContent='🚪✨'}
+ show('finish');speak('Wonderful work! You did it!');
+}
+function continueJourney(){
+ let i=places.findIndex(x=>x.id===mode);if(i>=0&&!completedDoors.includes(i))completedDoors.push(i);
+ if(completedDoors.length===places.length){$('finishIcon').textContent='🏆🌈';$('finishHeading').textContent='Rainbow Island Champion!';$('finishText').textContent='You explored every place and completed all 7 challenges!';$('finishStars').textContent='You are a super learner! Ms. Amani is proud of you!';$('continueAdventure').style.display='none';speak('Congratulations, Rainbow Island Champion!');return}
+ unlockedDoor=Math.min(completedDoors.length,places.length-1);updateAdventure();$('adventureHello').textContent='Amazing! Your next magical place is ready!';show('adventure');
+}
+function replay(){start(mode)}
+</script>
+</body>
+</html>
