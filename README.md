@@ -34,3 +34,5 @@
 [Play Princess Castle](https://amanim888o-del.github.io/english-spin-wheel/ms_amani_princess_castle.html)
 ### 16. Mystery Mansion
 [Play Mystery Mansion](https://amanim888o-del.github.io/english-spin-wheel/ms_amani_mystery_mansion.html)
+### 17. Ms. Amani's Little Learners
+[Play Little Learners](https://amanim888o-del.github.io/english-spin-wheel/ms_amani_little_learners.html)
